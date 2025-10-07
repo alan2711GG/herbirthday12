@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise Ulang Tahun Spesial</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="balloons-container">
+        <div class="balloon balloon-1">🎈</div>
+        <div class="balloon balloon-2">💖</div>
+        <div class="balloon balloon-3">🎀</div>
+        <div class="balloon balloon-4">🎁</div>
+    </div>
+
+    <div id="page1" class="page active">
+        <div class="content-box">
+            <h1>haiii jihannn<span class="heart-pulse"></span></h1>
+            <p>@alann</p>
+            <button class="pink-button" onclick="nextPage('page2')">tap disinii <3</button>
+            <div class="character character-1">🐰</div> 
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <div class="content-box">
+            <div class="character character-2">🎁</div> 
+            <p>hihi coba tebak passwordnya,<br>i bet u know!</p>
+            <div class="password-input">
+                <input type="number" maxlength="1" id="pass1" onkeyup="focusNext(this, 'pass2')">
+                <input type="number" maxlength="1" id="pass2" onkeyup="focusNext(this, 'pass3')">
+                <input type="number" maxlength="1" id="pass3" onkeyup="focusNext(this, 'pass4')">
+                <input type="number" maxlength="1" id="pass4" onkeyup="checkPassword()">
+            </div>
+            <p class="clue">clue:ur birthdate (urutannya tanggal, bulan)</p>
+            <p id="password-message" class="error-text"></p>
+        </div>
+    </div>
+    
+    <div id="page3" class="page">
+        <div class="content-box">
+            <div class="character character-4">🤗</div> 
+            <p>are u readyy to open thissss?</p>
+            <div class="button-group">
+                <button class="pink-button" onclick="nextPage('page5')">sureeee</button>
+                <button class="pink-button" onclick="nextPage('page4')">no(jangan di tap yaa hehehe)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page4" class="page">
+        <div class="content-box">
+            <div class="character character-6"></div>
+            <p>gaa bisaa hahaha</p>
+            <button class="pink-button" onclick="nextPage('page3')">back</button> 
+        </div>
+    </div>
+
+    <div id="page5" class="page">
+        <div class="content-box">
+            <div class="character character-5"></div>
+            <p>yeayy makasii udaaa jawab "SURE"</p>
+            <p>last one i made something for u, check it slowly yaaa ..</p>
+            <button class="pink-button" onclick="nextPage('page6')">okeeii</button> </div>
+    </div>
+
+    <div id="page6" class="page">
+        <div class="content-box">
+            <div class="character character-7">❤️‍🔥</div>
+            <h1>happy birthday jihann</h1>
+            <p>selamat bertumbuh lebih baik lagi yaa, semoga sehat selalu dan bahagia selalu hann ...</p>
+            <p style="margin-top: 20px;">ada satu lagi surat spesial buat kamuuu 💌</p>
+            <button class="pink-button" onclick="nextPage('page7')">buka surat</button>
+        </div>
+    </div>
+
+    <div id="page7" class="page">
+        <div class="content-box">
+            <div class="character character-3">📝✨</div>
+            <h2>a wish for u on ur birthday <span class="heart-pulse"></span></h2>
+            <div class="writing-container">
+                <p id="writing-text" class="writing-animation"></p>
+                <a id="next-button-page3" class="pink-button hidden-button" style="text-decoration: none;" href="#">gausa ditap han(bole langsung keluar kalo uda baca)</a> 
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

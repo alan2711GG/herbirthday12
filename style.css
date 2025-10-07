@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@400;600&display=swap');
+
+:root {
+    --pink-light: #fbebeb;
+    --pink-medium: #ffcccc;
+    --pink-dark: #ff8a8a;
+    --text-color: #333;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--pink-light);
+    overflow: hidden; /* Penting untuk mengontrol halaman */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* --- Container Halaman & Transisi --- */
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: var(--pink-light);
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 10; /* Pastikan halaman di atas balon */
+}
+
+.page.active {
+    display: flex;
+    opacity: 1;
+}
+
+.content-box {
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 20px;
+    background-color: white;
+    box-shadow: 0 10px 30px rgba(255, 138, 138, 0.4);
+    transform: scale(1);
+    transition: transform 0.5s ease-in-out, box-shadow 0.3s ease;
+}
+
+.content-box:hover {
+    box-shadow: 0 15px 40px rgba(255, 138, 138, 0.6);
+}
+
+h1 {
+    color: var(--pink-dark);
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: var(--text-color);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+p {
+    color: var(--text-color);
+    margin: 10px 0;
+}
+
+.pink-button {
+    background-color: var(--pink-dark);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.pink-button:hover {
+    background-color: #ff6b6b;
+    transform: translateY(-2px);
+}
+
+/* --- Karakter & Animasi Dasar --- */
+.character {
+    font-size: 5em;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite alternate;
+}
+
+.character-1 { color: #f9a8d4; }
+.character-2 { color: #f472b6; }
+.character-3 { color: #f0abfc; }
+.character-4 { color: #f87171; }
+.character-5 { color: #fda4af; }
+.character-6 { color: #be185d; }
+.character-7 { color: #ef4444; }
+
+/* Animasi Jantung Berdenyut */
+.heart-pulse {
+    display: inline-block;
+    color: var(--pink-dark);
+    animation: heartPulse 1.5s infinite;
+}
+
+@keyframes heartPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-15px); }
+}
+
+/* --- Efek Balon Latar Belakang --- */
+.balloons-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.balloon {
+    position: absolute;
+    font-size: 2em;
+    opacity: 0.8;
+    animation: floatUp 15s infinite ease-in;
+}
+
+.balloon-1 { left: 10%; top: 90%; animation-delay: 1s; }
+.balloon-2 { left: 30%; top: 80%; animation-delay: 4s; font-size: 1.5em; }
+.balloon-3 { right: 20%; top: 95%; animation-delay: 2s; }
+.balloon-4 { right: 5%; top: 85%; animation-delay: 6s; font-size: 2.5em; }
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* --- Password Input Styling --- */
+.password-input input {
+    width: 40px;
+    height: 60px;
+    margin: 0 5px;
+    text-align: center;
+    font-size: 1.5em;
+    border: 2px solid var(--pink-dark);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.password-input input:focus {
+    border-color: #f70a0a;
+}
+
+.clue {
+    font-size: 0.9em;
+    color: #999;
+    margin-top: 15px;
+}
+
+.error-text {
+    color: red;
+    font-weight: bold;
+    height: 20px; 
+}
+
+/* --- Animasi Menulis Teks (A Wish For U - Halaman 7) --- */
+.writing-container {
+    border: 1px solid var(--pink-medium);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 90%;
+    min-height: 150px;
+    text-align: left;
+    white-space: pre-wrap;
+    background-color: var(--pink-light);
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.2em;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Teks awal disembunyikan */
+#writing-text {
+    visibility: hidden;
+}
+
+/* Kursor berkedip */
+.writing-container::after {
+    content: '|';
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    font-size: 1.5em;
+    color: var(--text-color);
+    animation: blink-caret 0.75s step-end infinite;
+    display: none; /* Awalnya sembunyikan kursor */
+}
+
+/* Kursor muncul saat animasi dimulai */
+.writing-container.typing-active::after {
+    display: inline;
+}
+
+/* Kursor berkedip */
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: var(--text-color); }
+}
+
+/* --- CSS untuk Tombol Tersembunyi & Animasi Muncul --- */
+.hidden-button {
+    display: none;
+    margin-top: 20px; 
+}
+
+.fade-in-button {
+    display: inline-block; 
+    animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ======================================================= */
+/* --- KHUSUS UNTUK TOMBOL 'NO' YANG BERGERAK (HALAMAN 3) --- */
+/* ======================================================= */
+
+/* 1. Kontainer tombol harus diatur agar tombol anak bisa bergerak */
+#page3 .button-group {
+    display: block; 
+    text-align: center; 
+    position: relative;
+    height: 100px; /* Memberi ruang ekstra agar tombol tidak keluar batas */
+}
+
+/* 2. Style dasar untuk tombol 'No' agar pergerakan terlihat halus */
+#no-button-page3 {
+    position: relative; 
+    display: inline-block !important; 
+    transition: transform 0.1s ease-out; /* Transisi cepat untuk efek menghindar */
+}
+
+/* 3. Style tombol 'Sure' (tombol pertama) agar tetap di tempat */
+#page3 .button-group button:first-child {
+    position: relative;
+    z-index: 10; 
+}
